@@ -513,6 +513,7 @@ select:focus-visible {
   font-size: 13px;
 }
 
+
 .footer {
   display: flex;
   align-items: center;
@@ -525,18 +526,53 @@ select:focus-visible {
 
 .footer-brand {
   font-size: 24px;
+  flex-shrink: 0;
 }
 
 .footer > p,
 .footer-copy {
   color: var(--muted);
   font-size: 11px;
+  margin: 0;
 }
 
 .footer-copy {
   font-family: var(--mono);
   font-size: 9px;
+  white-space: nowrap;
 }
+
+.made-by {
+  white-space: nowrap;
+}
+
+.made-by span {
+  color: #ff4d6d;
+}
+
+@media (max-width: 768px) {
+  .footer {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    padding: 24px 6%;
+  }
+
+  .footer-brand {
+    flex-basis: 100%;
+    text-align: center;
+  }
+
+  .footer > p,
+  .footer-copy {
+    text-align: center;
+  }
+
+  .made-by {
+    flex-basis: 100%;
+  }
+}
+
 
 .page-main {
   min-height: 65vh;
@@ -1785,4 +1821,14 @@ canvas {
     max-width: 46%;
     overflow-wrap: anywhere;
   }
+}
+.made-by {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #888;
+  margin-top: 1rem;
+}
+
+.made-by span {
+  color: #ff4d6d;
 }

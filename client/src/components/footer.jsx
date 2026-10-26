@@ -1,3 +1,4 @@
+
 import { Link } from "react-router-dom";
 
 export default function Footer() {
@@ -12,6 +13,10 @@ export default function Footer() {
       <span className="footer-copy">
         © {new Date().getFullYear()} !zero · NSUT
       </span>
+
+      <p className="made-by">
+        Made with <span>♥</span> by Kavish Khurana
+      </p>
     </footer>
   );
 }
