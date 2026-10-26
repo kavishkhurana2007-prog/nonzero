@@ -514,6 +514,7 @@ select:focus-visible {
 }
 
 
+
 .footer {
   display: flex;
   align-items: center;
@@ -529,7 +530,15 @@ select:focus-visible {
   flex-shrink: 0;
 }
 
-.footer > p,
+.footer-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.footer-center p,
 .footer-copy {
   color: var(--muted);
   font-size: 11px;
@@ -542,13 +551,39 @@ select:focus-visible {
   white-space: nowrap;
 }
 
-.made-by {
-  white-space: nowrap;
-}
-
 .made-by span {
   color: #ff4d6d;
 }
+
+@media (max-width: 768px) {
+  .footer {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 24px 6%;
+  }
+
+  .footer-brand,
+  .footer-copy {
+    flex-basis: 100%;
+    text-align: center;
+  }
+
+  .footer-brand {
+    display: flex;
+    justify-content: center;
+  }
+
+  .footer-center {
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  .footer-copy {
+    order: 2;
+  }
+}
+
 
 @media (max-width: 768px) {
   .footer {

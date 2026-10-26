@@ -8,15 +8,16 @@ export default function Footer() {
         <img src="/zero-logo.png" alt="!zero" />
       </Link>
 
-      <p>Never settle for zero.</p>
+      <div className="footer-center">
+        <p>Never settle for zero.</p>
+        <p className="made-by">
+          Made with <span>♥</span> by Kavish Khurana
+        </p>
+      </div>
 
       <span className="footer-copy">
         © {new Date().getFullYear()} !zero · NSUT
       </span>
-
-      <p className="made-by">
-        Made with <span>♥</span> by Kavish Khurana
-      </p>
     </footer>
   );
 }
