@@ -40,7 +40,7 @@ export default function Navbar() {
           Home
         </NavLink>
         <NavLink to="/members" onClick={closeMenu}>
-          Members
+          Core Members
         </NavLink>
         <NavLink to="/apply" className="nav-cta" onClick={closeMenu}>
           Join us <span>↗</span>
