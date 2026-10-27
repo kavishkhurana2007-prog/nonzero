@@ -3068,3 +3068,30 @@ canvas {
   color: #ff4d6d;
 
 }
+.application-form input,
+.application-form textarea,
+.application-form select,
+.member-admin-form input,
+.member-admin-form select,
+.application-actions select {
+  color: #f0f2ed;
+  -webkit-text-fill-color: #f0f2ed;
+  caret-color: #00e676;
+  color-scheme: dark;
+}
+
+.application-form input::placeholder,
+.application-form textarea::placeholder,
+.member-admin-form input::placeholder {
+  color: #5f685b;
+  -webkit-text-fill-color: #5f685b;
+  opacity: 1;
+}
+
+.application-form input:-webkit-autofill,
+.member-admin-form input:-webkit-autofill {
+  -webkit-text-fill-color: #f0f2ed;
+  caret-color: #00e676;
+  -webkit-box-shadow: 0 0 0 1000px #0b0e0a inset;
+  box-shadow: 0 0 0 1000px #0b0e0a inset;
+}
