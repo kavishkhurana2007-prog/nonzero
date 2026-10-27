@@ -70,4 +70,12 @@ export const api = {
       method: "PATCH",
       body: JSON.stringify(updates),
     }),
+    trackEvent: (eventType, page) =>
+    request("/api/analytics/event", {
+      method: "POST",
+      body: JSON.stringify({ eventType, page }),
+    }),
+
+  getAnalytics: (days = 7) =>
+    request(`/api/analytics/summary?days=${days}`),
 };

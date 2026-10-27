@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { achievements } from "../data/achievements.js";
+import { api } from "../services/api.js";
 
 export default function MemberCard({ member }) {
   const name = member.name || "Member";
@@ -70,6 +71,9 @@ export default function MemberCard({ member }) {
           href={linkedinUrl}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => {
+          api.trackEvent("linkedin_click", window.location.pathname).catch(() => {});
+        }}
         >
           LinkedIn <span>↗</span>
         </a>

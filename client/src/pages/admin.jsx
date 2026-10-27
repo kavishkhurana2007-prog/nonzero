@@ -38,6 +38,23 @@ export default function Admin() {
     role: "Member",
     linkedinUrl: "",
   });
+  const [analytics, setAnalytics] = useState(null);
+  const [analyticsDays, setAnalyticsDays] = useState(7);
+  const [analyticsLoading, setAnalyticsLoading] = useState(false);
+
+async function loadAnalytics(days = analyticsDays) {
+  setAnalyticsLoading(true);
+  setError("");
+
+  try {
+    const data = await api.getAnalytics(days);
+    setAnalytics(data);
+  } catch (err) {
+    setError(err.message);
+  } finally {
+    setAnalyticsLoading(false);
+  }
+}
 async function exportApplications() {
   setError("");
   setMessage("");
@@ -336,6 +353,15 @@ async function exportApplications() {
         >
           Members ({members.length})
         </button>
+        <button
+        className={tab === "analytics" ? "active" : ""}
+        onClick={() => {
+        setTab("analytics");
+        loadAnalytics();
+        }}
+        >
+        Analytics
+        </button>
       </div>
 
       {error && <p className="form-error">{error}</p>}
@@ -532,6 +558,108 @@ async function exportApplications() {
           </div>
         </section>
       )}
+      {tab === "analytics" && (
+  <section className="admin-analytics">
+    <div className="admin-heading">
+      <div>
+        <h2>Website analytics</h2>
+        <p className="muted">Traffic and engagement overview</p>
+      </div>
+
+      <select
+        value={analyticsDays}
+        onChange={(event) => {
+          const days = Number(event.target.value);
+          setAnalyticsDays(days);
+          loadAnalytics(days);
+        }}
+      >
+        <option value={7}>Last 7 days</option>
+        <option value={30}>Last 30 days</option>
+        <option value={90}>Last 90 days</option>
+      </select>
+    </div>
+
+    {analyticsLoading && <p>Loading analytics...</p>}
+
+    {!analyticsLoading && analytics && (
+      <>
+        <div className="admin-list">
+          <article className="application-card">
+            <p className="muted">Total applications</p>
+            <h2>{analytics.totalApplications ?? 0}</h2>
+          </article>
+
+          <article className="application-card">
+            <p className="muted">
+              Applications in the last {analytics.periodDays} days
+            </p>
+            <h2>{analytics.recentApplications ?? 0}</h2>
+          </article>
+
+          <article className="application-card">
+            <p className="muted">Page views</p>
+            <h2>{analytics.events?.page_view ?? 0}</h2>
+          </article>
+
+          <article className="application-card">
+            <p className="muted">Join clicks</p>
+            <h2>{analytics.events?.join_click ?? 0}</h2>
+          </article>
+
+          <article className="application-card">
+            <p className="muted">Application form starts</p>
+            <h2>{analytics.events?.application_form_start ?? 0}</h2>
+          </article>
+
+          <article className="application-card">
+            <p className="muted">LinkedIn clicks</p>
+            <h2>{analytics.events?.linkedin_click ?? 0}</h2>
+          </article>
+
+          
+        </div>
+
+        <h2>Daily activity</h2>
+
+        {analytics.dailyEvents?.length > 0 ? (
+          <div className="admin-list">
+            {analytics.dailyEvents.map((item, index) => (
+              <article
+                className="application-card"
+                key={`${item._id.date}-${item._id.eventType}-${index}`}
+              >
+                <strong>{item._id._id}</strong>
+                <p className="muted">
+                  {item._id.eventType.replaceAll("_", " ")}
+                </p>
+                <h3>{item.count}</h3>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p className="state-message">
+            No tracked events for this period yet.
+          </p>
+        )}
+      </>
+    )}
+
+    {!analyticsLoading && !analytics && (
+      <p className="state-message">
+        Analytics could not be loaded. Check the error message above and try again.
+      </p>
+    )}
+
+    <button
+      className="button button-secondary"
+      onClick={() => loadAnalytics()}
+      disabled={analyticsLoading}
+    >
+      Refresh analytics
+    </button>
+  </section>
+)}
     </main>
   );
 }

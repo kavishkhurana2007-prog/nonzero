@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import { api } from "../services/api.js";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -40,11 +41,18 @@ export default function Navbar() {
           Home
         </NavLink>
         <NavLink to="/members" onClick={closeMenu}>
-          Core Members
+          Core Team
         </NavLink>
-        <NavLink to="/apply" className="nav-cta" onClick={closeMenu}>
-          Join us <span>↗</span>
-        </NavLink>
+        <NavLink
+        to="/apply"
+        className="nav-cta"
+        onClick={() => {
+          closeMenu();
+          api.trackEvent("join_click", "/").catch(() => {});
+        }}
+      >
+        Join us <span>↗</span>
+      </NavLink>
       </nav>
     </header>
   );

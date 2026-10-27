@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { api } from "../services/api.js";
 
@@ -16,10 +15,18 @@ export default function Apply() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+  const [formStarted, setFormStarted] = useState(false);
 
   function handleChange(event) {
     const { name, value } = event.target;
     setForm((previous) => ({ ...previous, [name]: value }));
+  }
+
+  function trackFormStart() {
+    if (formStarted) return;
+
+    setFormStarted(true);
+    api.trackEvent("application_form_start", "/apply").catch(() => {});
   }
 
   async function handleSubmit(event) {
@@ -34,7 +41,6 @@ export default function Apply() {
       email: form.email.trim().toLowerCase(),
       phone: form.phone.trim(),
       linkedinUrl: form.linkedinUrl.trim(),
-   
     };
 
     if (!payload.linkedinUrl) {
@@ -56,7 +62,9 @@ export default function Apply() {
     <main className="page-main section-wrap">
       <section className="page-intro apply-intro">
         <p className="eyebrow">YOUR MOVE / 01</p>
-        <h1>Make your <span className="green">move.</span></h1>
+        <h1>
+          Make your <span className="green">move.</span>
+        </h1>
         <p>
           Tell us about yourself, what you're learning, and why
           you want to be part of !zero.
@@ -74,7 +82,11 @@ export default function Apply() {
           <div className="form-aside-mark">!0</div>
         </div>
 
-        <form className="application-form" onSubmit={handleSubmit}>
+        <form
+          className="application-form"
+          onSubmit={handleSubmit}
+          onFocusCapture={trackFormStart}
+        >
           <div className="form-section-label">01 — ABOUT YOU</div>
 
           <label>
@@ -117,7 +129,6 @@ export default function Apply() {
                 required
                 pattern="(?:[6-9][0-9]{9}|\+91[6-9][0-9]{9})"
                 title="Enter a valid 10-digit Indian mobile number, with or without +91"
-
               />
             </label>
           </div>
@@ -135,10 +146,8 @@ export default function Apply() {
               <option value="2nd">2nd year</option>
               <option value="3rd">3rd year</option>
               <option value="4th">4th year</option>
-
             </select>
           </label>
-
 
           <label>
             LinkedIn profile <span className="optional">(optional)</span>
@@ -150,8 +159,6 @@ export default function Apply() {
               placeholder="https://www.linkedin.com/in/..."
             />
           </label>
-
-          
 
           {error && <p className="form-error">{error}</p>}
 

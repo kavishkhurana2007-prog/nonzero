@@ -8,6 +8,7 @@ import Home from "./pages/home.jsx";
 import Members from "./pages/members.jsx";
 import Apply from "./pages/apply.jsx";
 import Admin from "./pages/admin.jsx";
+import { api } from "./services/api.js";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -20,6 +21,11 @@ function ScrollToTop() {
 }
 
 function Layout() {
+    const { pathname } = useLocation();
+
+  useEffect(() => {
+    api.trackEvent("page_view", pathname).catch(() => {});
+  }, [pathname]);
   return (
     <>
       <ScrollToTop />

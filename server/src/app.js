@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
-
+import analyticsRoutes from "./routes/analyticsroutes.js";
 import authRoutes from "./routes/authroutes.js";
 import applicationRoutes from "./routes/applicationroutes.js";
 import adminRoutes from "./routes/adminroutes.js";
@@ -43,6 +43,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/applications", applicationRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/members", memberRoutes);
+app.use("/api/analytics", analyticsRoutes);
 
 app.use((req, res) => {
   res.status(404).json({

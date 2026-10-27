@@ -1,5 +1,6 @@
 
 import { Link } from "react-router-dom";
+import { api } from "../services/api.js";
 
 const activities = [
   {
@@ -44,13 +45,20 @@ export default function Home() {
           </p>
 
           <div className="hero-actions">
-            <Link to="/apply" className="button button-primary">
-              Become a member <span>↗</span>
-            </Link>
-            <Link to="/members" className="button button-secondary">
-              Meet the team
-            </Link>
-          </div>
+          <Link
+            to="/apply"
+            className="button button-primary"
+            onClick={() => {
+              api.trackEvent("join_click", "/").catch(() => {});
+            }}
+          >
+            Become a member <span>↗</span>
+          </Link>
+
+          <Link to="/members" className="button button-secondary">
+            Meet the team
+          </Link>
+        </div>
 
           <div className="hero-footnote">
             <span className="hero-line" />
@@ -137,9 +145,15 @@ export default function Home() {
           could change <span className="green">everything.</span>
         </h2>
         <p>Come build the culture. Come chase the hard problems.</p>
-        <Link to="/apply" className="button button-primary">
-          Apply to !zero <span>↗</span>
-        </Link>
+        <Link
+        to="/apply"
+        className="button button-primary"
+        onClick={() => {
+          api.trackEvent("join_click", "/").catch(() => {});
+        }}
+      >
+        Apply to !zero <span>↗</span>
+      </Link>
       </section>
     </main>
   );

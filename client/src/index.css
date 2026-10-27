@@ -244,7 +244,7 @@ select:focus-visible {
 }
 
 .button-primary:hover:not(:disabled) {
-  background: #ceff8b;
+  background: #00C968;
 }
 
 .button-secondary {
@@ -650,7 +650,7 @@ select:focus-visible {
 }
 
 .member-card:hover {
-  border-color: #526b39;
+  border-color: hsla(151, 100%, 39%, 0.798);
   transform: translateY(-3px);
 }
 
@@ -1059,7 +1059,7 @@ select:focus-visible {
 }
 
 .status-accepted {
-  border-color: #48682e;
+  border-color: #09e279;
   color: var(--green);
 }
 
