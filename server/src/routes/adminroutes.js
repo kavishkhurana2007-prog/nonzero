@@ -160,7 +160,7 @@ router.get("/applications", async (req, res, next) => {
 
     const applications = await Application.find(filter)
       .sort({ createdAt: -1 })
-      .limit(100);
+      .lean();
 
     return res.json({ applications });
   } catch (error) {
